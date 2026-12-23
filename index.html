@@ -384,6 +384,90 @@
     .contact-form label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.8rem; }
     .contact-form input, .contact-form textarea { display: block; width: 100%; margin-top: 0.25rem; padding: 0.6rem; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border-hover); border-radius: 8px; }
     .contact-form button { border: none; cursor: pointer; font-family: inherit; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--accent-badge);
+      color: var(--accent-badge-text);
+      white-space: nowrap;
+    }
+    .status-pill-realise {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    :root[data-theme="dark"] .status-pill-realise { color: #09130e; }
+    .status-pill-avenir {
+      background: transparent;
+      color: var(--text-muted);
+      border-style: dashed;
+      border-color: var(--border-hover);
+    }
+    .section-intro {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin: -0.6rem 0 1.2rem 0;
+    }
+    .bloc1-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1.3rem;
+    }
+    .bloc1-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .bloc1-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-hover);
+    }
+    .bloc1-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .bloc1-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .bloc1-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .bloc1-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .sub-heading {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 1.8rem 0 0.9rem 0;
+    }
   </style>
 </head>
 <body>
@@ -413,7 +497,7 @@
 
         <div class="hero-buttons">
           <a href="CV-Adel-Yousfi-BTS-SIO-SISR.pdf" class="btn btn-primary" target="_blank">Voir mon CV (PDF)</a>
-          <a href="https://www.linkedin.com/in/adel-yousfi-199144458/" class="btn btn-secondary" target="_blank">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/adel-yousfi-sisr/" class="btn btn-secondary" target="_blank">LinkedIn</a>
           <a href="https://github.com/Adelysf213" class="btn btn-secondary" target="_blank" rel="noopener">GitHub</a>
           <a href="mailto:adel.yousfi682@gmail.com" class="btn btn-secondary">adel.yousfi682@gmail.com</a>
         </div>
@@ -435,6 +519,7 @@
       <div class="profil-grid">
         <div class="card">
           <p class="card-desc">Ce qui me plaît, c'est de créer des infrastructures, de les administrer et de voir comment les données s'échangent.</p>
+          <p class="card-desc">Ce portfolio regroupe mes réalisations professionnelles pour préparer l'épreuve <strong>E5 « Support et mise à disposition de services informatiques »</strong> du BTS SIO, accompagner ma recherche de stage et préparer la suite de mon parcours.</p>
           <p class="card-desc" style="margin-bottom: 0;"><strong>Métier visé :</strong> administrateur systèmes et réseaux</p>
         </div>
         <div class="card stage-box">
@@ -442,7 +527,7 @@
           <p class="card-desc" style="margin-bottom: 0;">
             Spécialité : systèmes et réseaux (SISR)<br>
             Durée : 4 à 5 semaines<br>
-            Période : entre mai et août 2027<br>
+            Période : mai à août 2027<br>
             Lieu : Mulhouse et alentours
           </p>
         </div>
@@ -451,45 +536,91 @@
 
     <section id="projets">
       <div class="section-header">
-        <span class="section-title">Projets</span>
+        <span class="section-title">Réalisations professionnelles</span>
         <div class="section-line"></div>
       </div>
+      <p class="section-intro">Projets réalisés, en cours et à venir dans le cadre du parcours de professionnalisation (épreuve E5).</p>
 
       <div class="cards-grid-2">
+        <div class="card" style="grid-column: 1 / -1;">
+          <div>
+            <svg class="thumb" viewBox="0 0 640 170" role="img" aria-label="Schéma : un commutateur de niveau 3 relié aux VLAN 10 Direction, VLAN 20 Technique, VLAN 30 Invités et VLAN 99 Gestion">
+              <g fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M320 56V82M320 82H85V106M320 82H242V106M320 82H398V106M320 82H555V106"/>
+                <rect x="220" y="18" width="200" height="38" rx="6"/>
+                <rect x="18" y="106" width="134" height="46" rx="6"/>
+                <rect x="175" y="106" width="134" height="46" rx="6"/>
+                <rect x="331" y="106" width="134" height="46" rx="6"/>
+                <rect x="488" y="106" width="134" height="46" rx="6" stroke-dasharray="5 4"/>
+              </g>
+              <g text-anchor="middle">
+                <text x="320" y="42">Switch L3 / Trunk 802.1Q</text>
+                <text x="85" y="125">VLAN 10</text><text x="85" y="142">Direction</text>
+                <text x="242" y="125">VLAN 20</text><text x="242" y="142">Technique</text>
+                <text x="398" y="125">VLAN 30</text><text x="398" y="142">Invités / Wi-Fi</text>
+                <text x="555" y="125">VLAN 99</text><text x="555" y="142">Gestion / Native</text>
+              </g>
+            </svg>
+            <div class="card-top">
+              <span class="card-title">Réseau d'une agence locale segmenté en VLAN (+ test d'incident)</span>
+              <span class="status-pill status-pill-realise">2026 - réalisé</span>
+            </div>
+            <p class="card-meta" style="margin-bottom: 0.6rem;">Projet scolaire • Cisco Packet Tracer</p>
+            <p class="card-desc">
+              Segmentation d'une agence locale en 3 VLAN utilisateurs (Direction, Technique, Invités) et 1 VLAN de gestion (99). Trunking 802.1Q, adressage DHCP avec exclusions, routage inter-VLAN contrôlé et filtrage par ACL.
+            </p>
+            <a class="detail-link" href="projet-vlan.html">Voir le détail du projet</a>
+          </div>
+          <div class="tags-container">
+            <span class="tag">Packet Tracer</span>
+            <span class="tag">VLAN 802.1Q</span>
+            <span class="tag">DHCP</span>
+            <span class="tag">Switch L3</span>
+            <span class="tag">ACL</span>
+            <span class="tag tag-competence">B1.1 Gérer le patrimoine</span>
+            <span class="tag tag-competence">B1.2 Incidents</span>
+            <span class="tag tag-competence">B1.5 Mettre à disposition un service</span>
+          </div>
+        </div>
+
         <div class="card" style="border-style: dashed;">
           <div>
             <svg class="thumb" viewBox="0 0 400 170" role="img" aria-label="Schéma : Active Directory et GLPI">
-            <g fill="none" stroke="currentColor" stroke-width="2"><rect x="40" y="55" width="130" height="60" rx="6"/><rect x="230" y="55" width="130" height="60" rx="6"/><path d="M170 85H230"/></g>
-            <g text-anchor="middle"><text x="105" y="82">Active</text><text x="105" y="98">Directory</text><text x="295" y="90">GLPI</text></g>
-          </svg>
+              <g fill="none" stroke="currentColor" stroke-width="2"><rect x="40" y="55" width="130" height="60" rx="6"/><rect x="230" y="55" width="130" height="60" rx="6"/><path d="M170 85H230"/></g>
+              <g text-anchor="middle"><text x="105" y="82">Active</text><text x="105" y="98">Directory</text><text x="295" y="90">GLPI</text></g>
+            </svg>
             <div class="card-top">
               <span class="card-title">Atelier 2 : Active Directory et GLPI</span>
-              <span class="card-meta">En cours</span>
+              <span class="status-pill">2026 - en cours</span>
             </div>
+            <p class="card-meta" style="margin-bottom: 0.6rem;">Projet professionnel • Atelier de professionnalisation</p>
             <p class="card-desc">
               Mise en place d'un annuaire Active Directory (DNS, GPO) et de GLPI pour gérer les tickets d'incident.
             </p>
           </div>
           <div class="tags-container">
             <span class="tag">Active Directory</span>
+            <span class="tag">DNS / GPO</span>
             <span class="tag">GLPI</span>
             <span class="tag tag-competence">B1.2 Incidents</span>
             <span class="tag tag-competence">B1.4 Mode projet</span>
+            <span class="tag tag-competence">B1.5 Mettre à disposition un service</span>
           </div>
         </div>
 
         <div class="card" style="border-style: dashed;">
           <div>
-            <svg class="thumb" viewBox="0 0 400 170" role="img" aria-label="Stage prévu entre mai et août 2027">
-            <g fill="none" stroke="currentColor" stroke-width="2"><rect x="140" y="35" width="120" height="100" rx="8"/><path d="M140 62H260M170 25V45M230 25V45"/></g>
-            <g text-anchor="middle"><text x="200" y="92">mai - août</text><text x="200" y="112">2027</text></g>
-          </svg>
+            <svg class="thumb" viewBox="0 0 400 170" role="img" aria-label="Stage prévu de mai à août 2027">
+              <g fill="none" stroke="currentColor" stroke-width="2"><rect x="140" y="35" width="120" height="100" rx="8"/><path d="M140 62H260M170 25V45M230 25V45"/></g>
+              <g text-anchor="middle"><text x="200" y="92">mai - août</text><text x="200" y="112">2027</text></g>
+            </svg>
             <div class="card-top">
-              <span class="card-title">Stage de 1re année (à venir)</span>
-              <span class="card-meta">Entre mai et août 2027</span>
+              <span class="card-title">Stage de 1re année</span>
+              <span class="status-pill status-pill-avenir">2027 - à venir</span>
             </div>
+            <p class="card-meta" style="margin-bottom: 0.6rem;">Projet professionnel • Entreprise (4 à 5 semaines)</p>
             <p class="card-desc">
-              Je recherche un stage de 4 à 5 semaines. J'aimerais travailler sur l'aide aux utilisateurs, l'inventaire du parc, le diagnostic de pannes et les sauvegardes.
+              Stage recherché de mai à août 2027 près de Mulhouse. Missions visées : aide aux utilisateurs, inventaire du parc, diagnostic de pannes et sauvegardes.
             </p>
           </div>
           <div class="tags-container">
@@ -504,10 +635,64 @@
 
     <section id="competences">
       <div class="section-header">
-        <span class="section-title">Compétences en cours d'acquisition</span>
+        <span class="section-title">Compétences</span>
         <div class="section-line"></div>
       </div>
+      <p class="section-intro">Compétences du Bloc 1 abordées en 1re année de BTS SIO et compétences techniques acquises ou en cours d'acquisition.</p>
 
+      <div class="sub-heading" style="margin-top: 0;">Référentiel Bloc 1 — Support et mise à disposition de services informatiques</div>
+      <div class="bloc1-grid">
+        <div class="bloc1-card">
+          <div class="bloc1-top">
+            <span class="bloc1-code">B1.1</span>
+            <span class="status-pill">En cours</span>
+          </div>
+          <div class="bloc1-title">Gérer le patrimoine informatique</div>
+          <p class="bloc1-note">Segmentation réseau, inventaire et gestion des habilitations (projet VLAN, stage à venir).</p>
+        </div>
+        <div class="bloc1-card">
+          <div class="bloc1-top">
+            <span class="bloc1-code">B1.2</span>
+            <span class="status-pill">En cours</span>
+          </div>
+          <div class="bloc1-title">Répondre aux incidents et aux demandes d'assistance et d'évolution</div>
+          <p class="bloc1-note">Gestion de tickets avec GLPI et diagnostic réseau (projet VLAN, Atelier 2).</p>
+        </div>
+        <div class="bloc1-card">
+          <div class="bloc1-top">
+            <span class="bloc1-code">B1.3</span>
+            <span class="status-pill">En cours</span>
+          </div>
+          <div class="bloc1-title">Développer la présence en ligne de l'organisation</div>
+          <p class="bloc1-note">Conception, structuration et mise en ligne de ce portfolio sur GitHub Pages.</p>
+        </div>
+        <div class="bloc1-card">
+          <div class="bloc1-top">
+            <span class="bloc1-code">B1.4</span>
+            <span class="status-pill">En cours</span>
+          </div>
+          <div class="bloc1-title">Travailler en mode projet</div>
+          <p class="bloc1-note">Organisation par étapes et suivi des livrables (Atelier 2).</p>
+        </div>
+        <div class="bloc1-card">
+          <div class="bloc1-top">
+            <span class="bloc1-code">B1.5</span>
+            <span class="status-pill">En cours</span>
+          </div>
+          <div class="bloc1-title">Mettre à disposition des utilisateurs un service informatique</div>
+          <p class="bloc1-note">Déploiement de services réseau (VLAN, DHCP, ACL) et d'annuaire (Active Directory).</p>
+        </div>
+        <div class="bloc1-card">
+          <div class="bloc1-top">
+            <span class="bloc1-code">B1.6</span>
+            <span class="status-pill">En cours</span>
+          </div>
+          <div class="bloc1-title">Organiser son développement professionnel</div>
+          <p class="bloc1-note">Mise à jour continue du portfolio, CV et veille en cybersécurité (CERT-FR, ANSSI).</p>
+        </div>
+      </div>
+
+      <div class="sub-heading">Compétences techniques (acquises et en cours d'acquisition)</div>
       <div class="grid-3">
         <div class="grid-col">
           <div class="grid-cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="1"/><rect x="4" y="13" width="16" height="7" rx="1"/><path d="M8 7.5h.01M8 16.5h.01"/></svg>Systèmes</div>
@@ -530,7 +715,7 @@
 
     <section id="formation">
       <div class="section-header">
-        <span class="section-title">Formation</span>
+        <span class="section-title">Formation et certifications</span>
         <div class="section-line"></div>
       </div>
 
@@ -551,12 +736,27 @@
           <p class="card-desc">IUT de Colmar. Linux en ligne de commande, commutateurs, routeurs et protocoles réseau.</p>
         </div>
 
-        <div class="card" style="grid-column: 1 / -1;">
+        <div class="card">
           <div class="card-top">
             <span class="card-title">Baccalauréat général, mention Assez Bien</span>
             <span class="card-meta">2025</span>
           </div>
           <p class="card-desc">Lycée Louis Armand, Mulhouse. Spécialités mathématiques et numérique et sciences informatiques (NSI).</p>
+        </div>
+
+        <div class="card" style="border-style: dashed;">
+          <div>
+            <div class="card-top">
+              <span class="card-title">Certification SecNumAcadémie (ANSSI)</span>
+              <span class="status-pill status-pill-avenir">À venir</span>
+            </div>
+            <p class="card-desc">MOOC gratuit de sensibilisation à la cybersécurité et à l'hygiène informatique, prévu au cours de la 1re année de BTS SIO.</p>
+          </div>
+          <div class="tags-container">
+            <span class="tag">Gratuit</span>
+            <span class="tag">ANSSI</span>
+            <span class="tag tag-competence">B1.6 Développement pro</span>
+          </div>
         </div>
       </div>
     </section>
@@ -661,7 +861,7 @@
             <li><strong>Ville :</strong> Mulhouse (68)</li>
             <li><strong>Mobile :</strong> <a href="tel:+33746200549">07 46 20 05 49</a></li>
             <li><strong>E-mail :</strong> <a href="mailto:adel.yousfi682@gmail.com">adel.yousfi682@gmail.com</a></li>
-            <li><strong>LinkedIn :</strong> <a href="https://www.linkedin.com/in/adel-yousfi-199144458/" target="_blank" rel="noopener">linkedin.com/in/adel-yousfi-199144458</a></li>
+            <li><strong>LinkedIn :</strong> <a href="https://www.linkedin.com/in/adel-yousfi-sisr/" target="_blank" rel="noopener">linkedin.com/in/adel-yousfi-sisr</a></li>
             <li><strong>GitHub :</strong> <a href="https://github.com/Adelysf213" target="_blank" rel="noopener">github.com/Adelysf213</a></li>
           </ul>
         </div>
@@ -676,7 +876,7 @@
 
     <footer>
       <span>Adel Yousfi, Mulhouse</span>
-      <span>Portfolio BTS SIO SISR</span>
+      <span>Portfolio BTS SIO SISR — Épreuve E5</span>
     </footer>
 
   </div>

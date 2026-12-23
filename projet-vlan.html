@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Réseau d'une agence locale segmenté en VLAN - Adel Yousfi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root[data-theme="light"] {
+      --bg: #bacaba;
+      --dot-color: rgba(30, 82, 56, 0.18);
+      --card-bg: #cbd7cc;
+      --border: #9fb2a0;
+      --border-hover: #4d7a5b;
+      --text: #0a1810;
+      --text-muted: #273b2e;
+      --primary: #123d26;
+      --primary-hover: #0a2416;
+      --accent-badge: #a8c4ab;
+      --accent-badge-text: #0a2416;
+      --tag-bg: #b0c7b2;
+      --tag-text: #0e301e;
+      --shadow: 0 4px 20px -2px rgba(10, 24, 16, 0.12);
+      --shadow-hover: 0 12px 28px -4px rgba(18, 61, 38, 0.22);
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #09130e;
+      --dot-color: rgba(149, 213, 178, 0.08);
+      --card-bg: #112018;
+      --border: #1b3327;
+      --border-hover: #52b788;
+      --text: #e6ede8;
+      --text-muted: #8fa899;
+      --primary: #52b788;
+      --primary-hover: #74c69d;
+      --accent-badge: rgba(82, 183, 136, 0.16);
+      --accent-badge-text: #95d5b2;
+      --tag-bg: #172d21;
+      --tag-text: #95d5b2;
+      --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.45);
+      --shadow-hover: 0 12px 30px -4px rgba(82, 183, 136, 0.2);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(var(--dot-color) 1.2px, transparent 1.2px),
+        radial-gradient(ellipse at 10% 0%, rgba(30, 82, 56, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 90% 100%, rgba(30, 82, 56, 0.12) 0%, transparent 60%);
+      background-size: 24px 24px, 100% 100%, 100% 100%;
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    #leaves-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrapper {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 3rem 0 5rem 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.5rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+    .brand:hover { text-decoration: underline; }
+    .theme-toggle-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      padding: 0.45rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: var(--shadow);
+      transition: all 0.25s ease;
+    }
+    .theme-toggle-btn:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.24rem 0.65rem;
+      border-radius: 9999px;
+      background: var(--primary);
+      color: #ffffff;
+      margin-bottom: 0.9rem;
+    }
+    :root[data-theme="dark"] .status-pill { color: #09130e; }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.4rem;
+      line-height: 1.18;
+    }
+    .role {
+      font-size: 1rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 2.5rem;
+    }
+
+    section { margin-bottom: 2.6rem; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.1rem;
+    }
+    .section-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .card-desc {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+    .card-desc:last-child { margin-bottom: 0; }
+
+    .thumb {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 220px;
+      background: var(--tag-bg);
+      border-radius: 10px;
+      margin: 1rem 0 0.2rem 0;
+      color: var(--primary);
+      padding: 0.5rem;
+    }
+    .thumb text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      fill: var(--text);
+    }
+
+    .table-wrap { overflow-x: auto; margin-top: 0.8rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+    td { color: var(--text-muted); }
+    td strong { color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      padding: 0.14rem 0.4rem;
+      border-radius: 5px;
+    }
+
+    .steps-list {
+      list-style: none;
+      counter-reset: step;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .steps-list li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 2rem 1fr;
+      gap: 0.75rem;
+      align-items: start;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+    .steps-list li::before {
+      content: counter(step);
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: var(--accent-badge);
+      border: 1px solid var(--border-hover);
+      color: var(--accent-badge-text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .steps-list strong { color: var(--text); }
+
+    .note-box {
+      border-style: dashed;
+      border-color: var(--border-hover);
+    }
+
+    .tags-container { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      font-weight: 500;
+      border: 1px solid transparent;
+    }
+    .tag-competence {
+      background: var(--accent-badge);
+      color: var(--accent-badge-text);
+      border-color: var(--border);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+      margin-top: 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="leaves-canvas"></canvas>
+
+  <div class="wrapper">
+
+    <div class="top-nav">
+      <a href="index.html#projets" class="brand">&larr; Retour au portfolio</a>
+      <button class="theme-toggle-btn" id="theme-btn" aria-label="Changer de thème">
+        <span id="theme-text">Mode sombre</span>
+      </button>
+    </div>
+
+    <span class="status-pill">2026 - réalisé</span>
+    <h1>Réseau d'une agence locale segmenté en VLAN (+ test d'incident)</h1>
+    <p class="role">Projet scolaire &bull; Cisco Packet Tracer (extensible en VM avec pfSense / Linux)</p>
+
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">Cadre de réalisation</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="card">
+        <p class="card-desc">
+          Mise en place d'un scénario concret de réseau local d'agence segmenté en plusieurs VLAN afin d'isoler les flux par service, sécuriser l'administration des équipements et tester le diagnostic d'incident.
+        </p>
+        <p class="card-desc">
+          Réalisé sur <strong>Cisco Packet Tracer</strong>, avec une évolution possible en environnement virtualisé (<strong>pfSense / Linux</strong>) pour aller plus loin.
+        </p>
+        <div class="tags-container" style="margin-top: 0.8rem;">
+          <span class="tag">Cisco Packet Tracer</span>
+          <span class="tag">VLAN 802.1Q</span>
+          <span class="tag">Switch L3 / SVI</span>
+          <span class="tag">DHCP</span>
+          <span class="tag">ACL</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">Architecture &amp; plan d'adressage</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="card">
+        <svg class="thumb" viewBox="0 0 640 170" role="img" aria-label="Schéma : un commutateur de niveau 3 relié aux VLAN 10 Direction, VLAN 20 Technique, VLAN 30 Invités et VLAN 99 Gestion">
+          <g fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M320 56V82M320 82H85V106M320 82H242V106M320 82H398V106M320 82H555V106"/>
+            <rect x="220" y="18" width="200" height="38" rx="6"/>
+            <rect x="18" y="106" width="134" height="46" rx="6"/>
+            <rect x="175" y="106" width="134" height="46" rx="6"/>
+            <rect x="331" y="106" width="134" height="46" rx="6"/>
+            <rect x="488" y="106" width="134" height="46" rx="6" stroke-dasharray="5 4"/>
+          </g>
+          <g text-anchor="middle">
+            <text x="320" y="42">Switch L3 / Trunk 802.1Q</text>
+            <text x="85" y="125">VLAN 10</text><text x="85" y="142">Direction</text>
+            <text x="242" y="125">VLAN 20</text><text x="242" y="142">Technique</text>
+            <text x="398" y="125">VLAN 30</text><text x="398" y="142">Invités / Wi-Fi</text>
+            <text x="555" y="125">VLAN 99</text><text x="555" y="142">Gestion / Native</text>
+          </g>
+        </svg>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>VLAN</th>
+                <th>Rôle / Service</th>
+                <th>Sous-réseau</th>
+                <th>Politique d'accès</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>VLAN 10</strong></td>
+                <td>Administration / Direction</td>
+                <td><code>192.168.10.0/24</code></td>
+                <td>Postes sensibles, accès complet au réseau.</td>
+              </tr>
+              <tr>
+                <td><strong>VLAN 20</strong></td>
+                <td>Technique / Support</td>
+                <td><code>192.168.20.0/24</code></td>
+                <td>Postes admin, accès aux serveurs et outils de gestion.</td>
+              </tr>
+              <tr>
+                <td><strong>VLAN 30</strong></td>
+                <td>Invités / Wi-Fi</td>
+                <td><code>192.168.30.0/24</code></td>
+                <td>Accès Internet uniquement, bloqué vers les VLAN 10 et 20.</td>
+              </tr>
+              <tr>
+                <td><strong>VLAN 99</strong></td>
+                <td>Gestion / Native</td>
+                <td><code>192.168.99.0/24</code></td>
+                <td>Administration des équipements (bonne pratique de sécurité).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">Étapes de mise en œuvre</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="card">
+        <ol class="steps-list">
+          <li>
+            <div><strong>Câblage &amp; Trunking :</strong> relier 1 switch d'accès (ou 2 pour tester un lien trunk 802.1Q) à un routeur ou switch de niveau 3 (Router-on-a-Stick ou SVI).</div>
+          </li>
+          <li>
+            <div><strong>Adressage &amp; DHCP :</strong> attribuer automatiquement les adresses IP par VLAN, avec exclusion des passerelles ainsi que des imprimantes et serveurs.</div>
+          </li>
+          <li>
+            <div><strong>Routage &amp; ACL :</strong> autoriser le ping et les accès contrôlés entre le VLAN 20 et le VLAN 10 si besoin, mais bloquer le VLAN 30 vers les réseaux internes.</div>
+          </li>
+          <li>
+            <div><strong>Tests &amp; incident :</strong> vérifier la connectivité, les baux DHCP et le filtrage des ACL, puis documenter le scénario de test d'incident.</div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">Compétences du bloc 1</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="card">
+        <div class="tags-container">
+          <span class="tag tag-competence">B1.1 Gérer le patrimoine informatique</span>
+          <span class="tag tag-competence">B1.2 Répondre aux incidents et aux demandes d'assistance et d'évolution</span>
+          <span class="tag tag-competence">B1.5 Mettre à disposition des utilisateurs un service informatique</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Adel Yousfi, Mulhouse</span>
+      <span>Portfolio BTS SIO SISR &mdash; Épreuve E5</span>
+    </footer>
+
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('theme-btn');
+    const themeText = document.getElementById('theme-text');
+    const root = document.documentElement;
+
+    function applyTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      themeText.textContent = theme === 'dark' ? 'Mode clair' : 'Mode sombre';
+      localStorage.setItem('ay-portfolio-theme', theme);
+    }
+
+    applyTheme(localStorage.getItem('ay-portfolio-theme') || 'light');
+
+    themeBtn.addEventListener('click', () => {
+      const currentTheme = root.getAttribute('data-theme');
+      applyTheme(currentTheme === 'light' ? 'dark' : 'light');
+    });
+
+    const canvas = document.getElementById('leaves-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const LEAF_COUNT = 24;
+    const leaves = [];
+
+    class Leaf {
+      constructor() { this.reset(true); }
+      reset(init = false) {
+        this.x = Math.random() * width;
+        this.y = init ? Math.random() * height : -20;
+        this.size = Math.random() * 8 + 6;
+        this.speedY = Math.random() * 0.8 + 0.4;
+        this.speedX = Math.random() * 0.5 - 0.25;
+        this.angle = Math.random() * Math.PI * 2;
+        this.angularSpeed = (Math.random() - 0.5) * 0.02;
+        this.opacity = Math.random() * 0.35 + 0.2;
+      }
+      update() {
+        this.y += this.speedY;
+        this.x += Math.sin(this.angle) * 0.6 + this.speedX;
+        this.angle += this.angularSpeed;
+        if (this.y > height + 20 || this.x < -20 || this.x > width + 20) {
+          this.reset(false);
+        }
+      }
+      draw() {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.angle);
+        ctx.fillStyle = isDark
+          ? `rgba(82, 183, 136, ${this.opacity * 0.8})`
+          : `rgba(30, 82, 56, ${this.opacity})`;
+        ctx.beginPath();
+        ctx.moveTo(0, -this.size);
+        ctx.quadraticCurveTo(this.size * 0.6, 0, 0, this.size);
+        ctx.quadraticCurveTo(-this.size * 0.6, 0, 0, -this.size);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < LEAF_COUNT; i++) {
+      leaves.push(new Leaf());
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < leaves.length; i++) {
+        leaves[i].update();
+        leaves[i].draw();
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+
+</body>
+</html>
