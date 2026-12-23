@@ -363,6 +363,27 @@
       flex-wrap: wrap;
       gap: 1rem;
     }
+    .todo { background: #ffe58a; color: #3d2f00; border: 1px dashed #a67c00; border-radius: 5px; padding: 0.05rem 0.4rem; font-weight: 600; }
+    .nav-links { display: flex; gap: 1.1rem; flex-wrap: wrap; font-size: 0.85rem; font-weight: 600; }
+    .nav-links a, .contact-list a { color: var(--primary); }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { text-decoration: underline; }
+    @media (max-width: 768px) { .top-nav { flex-wrap: wrap; gap: 0.8rem; } .nav-links { order: 3; width: 100%; } }
+    .profil-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.3rem; }
+    @media (max-width: 768px) { .profil-grid { grid-template-columns: 1fr; } }
+    .profil-grid .card { justify-content: flex-start; }
+    .stage-box { border: 2px solid var(--primary); }
+    .thumb { display: block; width: 100%; height: 170px; background: var(--tag-bg); border-radius: 10px; margin-bottom: 1rem; color: var(--primary); }
+    .thumb text { font-family: 'JetBrains Mono', monospace; font-size: 12px; fill: var(--text); }
+    .detail-link { display: inline-block; margin-bottom: 1rem; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    #competences .grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); }
+    .grid-col .tags-container { margin-top: 0.2rem; }
+    .grid-cat svg { width: 18px; height: 18px; vertical-align: -4px; margin-right: 0.4rem; }
+    .contact-list { list-style: none; font-size: 0.92rem; color: var(--text-muted); overflow-wrap: anywhere; }
+    .contact-list li { margin-bottom: 0.6rem; }
+    .contact-form label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.8rem; }
+    .contact-form input, .contact-form textarea { display: block; width: 100%; margin-top: 0.25rem; padding: 0.6rem; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border-hover); border-radius: 8px; }
+    .contact-form button { border: none; cursor: pointer; font-family: inherit; }
   </style>
 </head>
 <body>
@@ -373,6 +394,7 @@
 
     <div class="top-nav">
       <a href="#" class="brand">Adel Yousfi</a>
+      <nav class="nav-links"><a href="#profil">Profil</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#formation">Formation</a><a href="#veille">Veille</a><a href="#contact">Contact</a></nav>
       <button class="theme-toggle-btn" id="theme-btn" aria-label="Changer de thème">
         <span id="theme-text">Mode sombre</span>
       </button>
@@ -381,17 +403,18 @@
     <header>
       <div>
         <div class="status-badge">
-          <span class="status-dot"></span> Recherche de stage : printemps / été 2027
+          <span class="status-dot"></span> Recherche de stage : mai à août 2027
         </div>
         <h1>Adel Yousfi</h1>
-        <p class="role">Étudiant en systèmes et réseaux</p>
+        <p class="role">Étudiant en informatique, systèmes et réseaux<br><small>1re année de BTS SIO, option SISR</small></p>
         <p class="bio">
           Étudiant en BTS SIO (option SISR) au CNED. J'apprends à installer et à administrer des systèmes Linux et Windows et des réseaux. Je cherche un stage de 4 à 5 semaines près de Mulhouse.
         </p>
 
         <div class="hero-buttons">
           <a href="CV-Adel-Yousfi-BTS-SIO-SISR.pdf" class="btn btn-primary" target="_blank">Voir mon CV (PDF)</a>
-          <a href="https://www.linkedin.com/in/adel-yousfi-sisr/" class="btn btn-secondary" target="_blank">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/adel-yousfi-199144458/" class="btn btn-secondary" target="_blank">LinkedIn</a>
+          <a href="https://github.com/Adelysf213" class="btn btn-secondary" target="_blank" rel="noopener">GitHub</a>
           <a href="mailto:adel.yousfi682@gmail.com" class="btn btn-secondary">adel.yousfi682@gmail.com</a>
         </div>
       </div>
@@ -404,34 +427,41 @@
       </div>
     </header>
 
-    <section>
+    <section id="profil">
+      <div class="section-header">
+        <span class="section-title">Profil</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="profil-grid">
+        <div class="card">
+          <p class="card-desc">Ce qui me plaît, c'est de créer des infrastructures, de les administrer et de voir comment les données s'échangent.</p>
+          <p class="card-desc" style="margin-bottom: 0;"><strong>Métier visé :</strong> administrateur systèmes et réseaux</p>
+        </div>
+        <div class="card stage-box">
+          <div class="card-title" style="margin-bottom: 0.4rem;">Je recherche un stage</div>
+          <p class="card-desc" style="margin-bottom: 0;">
+            Spécialité : systèmes et réseaux (SISR)<br>
+            Durée : 4 à 5 semaines<br>
+            Période : entre mai et août 2027<br>
+            Lieu : Mulhouse et alentours
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projets">
       <div class="section-header">
         <span class="section-title">Projets</span>
         <div class="section-line"></div>
       </div>
 
       <div class="cards-grid-2">
-        <div class="card" style="grid-column: 1 / -1;">
-          <div>
-            <div class="card-top">
-              <span class="card-title">Réseau d'entreprise avec VLAN</span>
-              <span class="card-meta">Projet scolaire</span>
-            </div>
-            <p class="card-desc">
-              Maquette réalisée sous Cisco Packet Tracer. Les services Direction, Technique et Visiteurs ont chacun leur VLAN. Un commutateur de niveau 3 assure le routage entre eux, et des ACL limitent les accès.
-            </p>
-          </div>
-          <div class="tags-container">
-            <span class="tag">Packet Tracer</span>
-            <span class="tag">VLAN 802.1Q</span>
-            <span class="tag">Switch L3</span>
-            <span class="tag tag-competence">B1.1 Gérer le patrimoine</span>
-            <span class="tag tag-competence">B1.5 Déployer un service</span>
-          </div>
-        </div>
-
         <div class="card" style="border-style: dashed;">
           <div>
+            <svg class="thumb" viewBox="0 0 400 170" role="img" aria-label="Schéma : Active Directory et GLPI">
+            <g fill="none" stroke="currentColor" stroke-width="2"><rect x="40" y="55" width="130" height="60" rx="6"/><rect x="230" y="55" width="130" height="60" rx="6"/><path d="M170 85H230"/></g>
+            <g text-anchor="middle"><text x="105" y="82">Active</text><text x="105" y="98">Directory</text><text x="295" y="90">GLPI</text></g>
+          </svg>
             <div class="card-top">
               <span class="card-title">Atelier 2 : Active Directory et GLPI</span>
               <span class="card-meta">En cours</span>
@@ -450,9 +480,13 @@
 
         <div class="card" style="border-style: dashed;">
           <div>
+            <svg class="thumb" viewBox="0 0 400 170" role="img" aria-label="Stage prévu entre mai et août 2027">
+            <g fill="none" stroke="currentColor" stroke-width="2"><rect x="140" y="35" width="120" height="100" rx="8"/><path d="M140 62H260M170 25V45M230 25V45"/></g>
+            <g text-anchor="middle"><text x="200" y="92">mai - août</text><text x="200" y="112">2027</text></g>
+          </svg>
             <div class="card-top">
               <span class="card-title">Stage de 1re année (à venir)</span>
-              <span class="card-meta">Printemps / été 2027</span>
+              <span class="card-meta">Entre mai et août 2027</span>
             </div>
             <p class="card-desc">
               Je recherche un stage de 4 à 5 semaines. J'aimerais travailler sur l'aide aux utilisateurs, l'inventaire du parc, le diagnostic de pannes et les sauvegardes.
@@ -468,29 +502,33 @@
       </div>
     </section>
 
-    <section>
+    <section id="competences">
       <div class="section-header">
-        <span class="section-title">Compétences</span>
+        <span class="section-title">Compétences en cours d'acquisition</span>
         <div class="section-line"></div>
       </div>
 
       <div class="grid-3">
         <div class="grid-col">
-          <div class="grid-cat">Systèmes</div>
-          <p class="grid-items">Linux (Debian, Ubuntu Server CLI), Windows Server 2022 (AD DS, DNS, DHCP, GPO).</p>
+          <div class="grid-cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="1"/><rect x="4" y="13" width="16" height="7" rx="1"/><path d="M8 7.5h.01M8 16.5h.01"/></svg>Systèmes</div>
+          <div class="tags-container"><span class="tag">Debian</span><span class="tag">Ubuntu Server</span><span class="tag">Windows Server 2022</span><span class="tag">AD DS</span><span class="tag">DNS</span><span class="tag">DHCP</span><span class="tag">GPO</span></div>
         </div>
         <div class="grid-col">
-          <div class="grid-cat">Réseaux et sécurité</div>
-          <p class="grid-items">VLAN, routage statique et dynamique, adressage IPv4 et IPv6, ACL, pare-feu pfSense.</p>
+          <div class="grid-cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-6 5M12 12l6 5"/></svg>Réseaux et sécurité</div>
+          <div class="tags-container"><span class="tag">VLAN</span><span class="tag">Routage statique et dynamique</span><span class="tag">IPv4 et IPv6</span><span class="tag">ACL</span><span class="tag">pfSense</span></div>
         </div>
         <div class="grid-col">
-          <div class="grid-cat">Outils</div>
-          <p class="grid-items">Cisco Packet Tracer, VMware, Proxmox VE, GLPI, Docker, Git.</p>
+          <div class="grid-cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16v10H4zM9 20h6M12 16v4"/></svg>Outils</div>
+          <div class="tags-container"><span class="tag">Cisco Packet Tracer</span><span class="tag">VMware</span><span class="tag">Proxmox VE</span><span class="tag">Wireshark</span><span class="tag">GLPI</span><span class="tag">Docker</span><span class="tag">Git</span></div>
+        </div>
+        <div class="grid-col">
+          <div class="grid-cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5l7 7-7 7M13 19h7"/></svg>Scripts et bases de données</div>
+          <div class="tags-container"><span class="tag">Bash</span><span class="tag">Python</span><span class="tag">SQL</span></div>
         </div>
       </div>
     </section>
 
-    <section>
+    <section id="formation">
       <div class="section-header">
         <span class="section-title">Formation</span>
         <div class="section-line"></div>
@@ -499,15 +537,15 @@
       <div class="cards-grid-2">
         <div class="card">
           <div class="card-top">
-            <span class="card-title">BTS SIO option SISR</span>
+            <span class="card-title">BTS Services informatiques aux organisations (SIO)</span>
             <span class="card-meta">2026 - 2028</span>
           </div>
-          <p class="card-desc">CNED, à distance. 1re année en cours.</p>
+          <p class="card-desc">CNED (Centre national d'enseignement à distance). 1re année en cours, option Solutions d'infrastructure, systèmes et réseaux (SISR).</p>
         </div>
 
         <div class="card">
           <div class="card-top">
-            <span class="card-title">BUT Réseaux et Télécoms, 1re année</span>
+            <span class="card-title">BUT (bachelor universitaire de technologie) Réseaux et télécommunications, 1re année</span>
             <span class="card-meta">2025 - 2026</span>
           </div>
           <p class="card-desc">IUT de Colmar. Linux en ligne de commande, commutateurs, routeurs et protocoles réseau.</p>
@@ -518,12 +556,12 @@
             <span class="card-title">Baccalauréat général, mention Assez Bien</span>
             <span class="card-meta">2025</span>
           </div>
-          <p class="card-desc">Lycée Louis Armand, Mulhouse. Spécialités NSI et mathématiques.</p>
+          <p class="card-desc">Lycée Louis Armand, Mulhouse. Spécialités mathématiques et numérique et sciences informatiques (NSI).</p>
         </div>
       </div>
     </section>
 
-    <section>
+    <section id="veille">
       <div class="section-header">
         <span class="section-title">Veille</span>
         <div class="section-line"></div>
@@ -612,6 +650,30 @@
       </div>
     </section>
 
+    <section id="contact">
+      <div class="section-header">
+        <span class="section-title">Contact</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="cards-grid-2">
+        <div class="card" style="justify-content: flex-start;">
+          <ul class="contact-list">
+            <li><strong>Ville :</strong> Mulhouse (68)</li>
+            <li><strong>Mobile :</strong> <a href="tel:+33746200549">07 46 20 05 49</a></li>
+            <li><strong>E-mail :</strong> <a href="mailto:adel.yousfi682@gmail.com">adel.yousfi682@gmail.com</a></li>
+            <li><strong>LinkedIn :</strong> <a href="https://www.linkedin.com/in/adel-yousfi-199144458/" target="_blank" rel="noopener">linkedin.com/in/adel-yousfi-199144458</a></li>
+            <li><strong>GitHub :</strong> <a href="https://github.com/Adelysf213" target="_blank" rel="noopener">github.com/Adelysf213</a></li>
+          </ul>
+        </div>
+        <form class="card contact-form" id="contact-form">
+          <label>Nom <input name="nom" autocomplete="name" required></label>
+          <label>Message <textarea name="message" rows="4" required></textarea></label>
+          <button class="btn btn-primary" type="submit" style="align-self: flex-start;">Écrire l'e-mail</button>
+          <p class="card-meta" style="margin-top: 0.7rem;">Le message s'ouvre dans votre messagerie, prêt à envoyer.</p>
+        </form>
+      </div>
+    </section>
+
     <footer>
       <span>Adel Yousfi, Mulhouse</span>
       <span>Portfolio BTS SIO SISR</span>
@@ -640,6 +702,14 @@
     themeBtn.addEventListener('click', () => {
       const currentTheme = root.getAttribute('data-theme');
       applyTheme(currentTheme === 'light' ? 'dark' : 'light');
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const sujet = encodeURIComponent('Contact depuis le portfolio - ' + f.get('nom'));
+      const corps = encodeURIComponent(f.get('message') + '\n\n' + f.get('nom'));
+      window.location.href = 'mailto:adel.yousfi682@gmail.com?subject=' + sujet + '&body=' + corps;
     });
 
     const canvas = document.getElementById('leaves-canvas');
